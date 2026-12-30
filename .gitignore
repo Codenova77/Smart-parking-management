@@ -1,7 +1,0 @@
-node_modules/
-.env*
-!.env.example
-.vercel/
-public/vendor/
-.DS_Store
-*.log
