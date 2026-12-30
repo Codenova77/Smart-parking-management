@@ -5,6 +5,7 @@ import api from '../api/parking.js'
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' }
 const root = resolve('public')
+const port = Number(process.env.PORT || 4173)
 createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname
@@ -24,4 +25,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('Not found')
   }
-}).listen(4173, '127.0.0.1', () => console.log('ParkZen at http://127.0.0.1:4173'))
+}).listen(port, '127.0.0.1', () => console.log('ParkZen at http://127.0.0.1:' + port))

@@ -1,0 +1,37 @@
+name: Parking checks
+on:
+  push:
+    branches: [parkzen-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  presentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.55.0
+      - run: npm run build && npm test
+      - name: Test local MongoDB and presentation
+        run: |
+          node scripts/dev.js &
+          PORT=4174 MONGODB_URI=mongodb://127.0.0.1:27017 JWT_SECRET=$(openssl rand -hex 32) node scripts/dev.js &
+          sleep 2
+          node scripts/integration.js
+          node scripts/presentation.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: presentation
+          path: screens/
+          retention-days: 3
