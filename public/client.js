@@ -65,5 +65,5 @@ export async function request(command) {
     if (command) throw Error('Server configuration changed. Please reload.')
     demo = true
   }
-  return navigator.locks ? navigator.locks.request(key, () => local(command)) : local(command)
+  return navigator.locks ? navigator.locks.request(key, async () => local(command)) : local(command)
 }
